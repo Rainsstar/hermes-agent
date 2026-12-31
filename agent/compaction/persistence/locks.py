@@ -1494,7 +1494,7 @@ def run_compress_context_with_progress_timeout(
         # idle-stall path intentionally skips the join: its worker is by definition silent/hung, the
         # stall-fallback retry below needs a prompt host return (pinned by the #76354 S3 latency contract),
         # and the fence poison + attempt-generation supersession already protect state against its late
-        # unwind.
+        # unwind (the host's timeout record below survives that unwind's rollback: see attempt.py).
         if total_exhausted:
             # A total-ceiling candidate may be unwinding a healthy provider call; keep its
             # lease until it exits so no other attempt overlaps the unchanged source.
